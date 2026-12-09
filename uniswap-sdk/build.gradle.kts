@@ -1,4 +1,5 @@
 plugins {
+    `maven-publish`
     alias(libs.plugins.kotlin.jvm)
     `java-library`
 }
@@ -33,5 +34,14 @@ val integrationTest by tasks.registering(Test::class) {
 tasks.named<Test>("test") {
     useJUnitPlatform {
         excludeTags("integration")
+    }
+}
+
+// Published to mavenLocal for consumption by haven-mobile (and other JVM/Android apps).
+publishing {
+    publications {
+        register<MavenPublication>("maven") {
+            from(components["java"])
+        }
     }
 }

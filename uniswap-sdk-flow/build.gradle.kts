@@ -1,4 +1,5 @@
 plugins {
+    `maven-publish`
     alias(libs.plugins.kotlin.jvm)
     `java-library`
 }
@@ -19,4 +20,13 @@ kotlin {
 tasks.test {
     useJUnitPlatform()
     maxHeapSize = "384m"
+}
+
+// Published to mavenLocal for consumption by haven-mobile (and other JVM/Android apps).
+publishing {
+    publications {
+        register<MavenPublication>("maven") {
+            from(components["java"])
+        }
+    }
 }
